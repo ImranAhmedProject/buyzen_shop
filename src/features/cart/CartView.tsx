@@ -51,7 +51,8 @@ export function CartView() {
         ))}
       </ul>
       <p className="mt-4 text-right text-xl font-bold">সাবটোটাল: {taka(quote.subtotal)}</p>
-      <p className="mt-1 text-right text-sm text-muted">ডেলিভারি চার্জ ও কুপন চেকআউটে যোগ হবে। চেকআউট এখনো চালু হয়নি।</p>
+      <p className="mt-1 text-right text-sm text-muted">ডেলিভারি চার্জ ও কুপন চেকআউটে যোগ হবে।</p>
+      <Link href="/checkout" className="mt-3 block rounded-lg bg-brand-2 py-3 text-center font-bold text-white">চেকআউট করুন</Link>
     </>
   );
 }

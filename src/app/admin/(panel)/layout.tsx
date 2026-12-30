@@ -16,6 +16,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
         <p className="text-sm text-muted">{staff.name} · {ROLES[staff.role].bn}</p>
         <nav className="flex gap-4 text-sm md:flex-col">
           <Link href="/admin" className="py-3">ড্যাশবোর্ড</Link>
+          {can(staff, 'orders.read') && <Link href="/admin/orders" className="py-3">অর্ডার</Link>}
           {can(staff, 'audit.read') && <Link href="/admin/audit-logs" className="py-3">অডিট লগ</Link>}
         </nav>
         <LogoutButton />

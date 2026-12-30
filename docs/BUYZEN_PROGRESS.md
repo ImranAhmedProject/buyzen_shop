@@ -10,9 +10,12 @@
 - [ ] 04 leftover: Emulator rules tests, data report on real data (indexes and write migrations: none needed yet)
 - [x] 05a Storefront: home rails, shop, category, brand, search, sort, product page, SEO basics, sitemap, robots (not yet seen with real data)
 - [x] 05b Guest cart with server-checked price and stock
-- [ ] 05c Checkout (server totals, idempotency), success page, price/brand/stock filters, search suggestions, variant picker, related products, CMS home sections
-- [ ] 05 Account: register, reset, profile, addresses, orders, tracking, returns, support, notifications, wishlist, reviews
-- [ ] 06 Admin: dashboard, products/variants/bulk/CSV, categories/brands, inventory/suppliers/purchases, orders/invoice, payments/refunds, customers, coupons, shipping, reviews, support, reports, staff, settings
+- [x] 05c Customer register, login, Google, password reset, order list and detail
+- [x] 05d Checkout: server totals, zones, coupon, COD/bKash/Nagad, stock reservation, safe resubmit (tested with a fake database only)
+- [ ] 05 Storefront leftover: price/brand/stock filters, suggestions, related products, CMS home sections
+- [ ] 05 Account leftover: profile edit, addresses, cancel/return, payment resubmit, tracking, support, notifications, wishlist, reviews
+- [x] 06a Orders: list, filters, detail, status changes with stock effects, payment verify/reject, COD paid (fake-database tests only)
+- [ ] 06 Admin left: order refunds, notes, tracking, invoice; dashboard, products/variants/bulk/CSV, categories/brands, inventory/suppliers/purchases, orders/invoice, payments/refunds, customers, coupons, shipping, reviews, support, reports, staff, settings
 - [ ] 06 fix: stop Reporting role reading customer PII (needs server reports)
 - [ ] 07 Images: ImageKit/Cloudinary adapter, signed upload, URL field, legacy image migration
 - [ ] 08 CMS: homepage builder, menus, pages, 5-column footer, newsletter, all old brand text

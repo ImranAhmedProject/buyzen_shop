@@ -36,4 +36,5 @@ export function setQty(p: string, v: string | null, q: number) {
   const next = { p, v, q: Math.min(q, 50) };
   write(items.some((i) => same(i, p, v)) ? items.map((i) => (same(i, p, v) ? next : i)) : [...items, next]);
 }
+export const clearCart = () => write([]);
 export const addItem = (p: string, v: string | null) => setQty(p, v, (read().find((i) => same(i, p, v))?.q ?? 0) + 1);

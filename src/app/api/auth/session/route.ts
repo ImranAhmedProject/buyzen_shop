@@ -4,7 +4,9 @@ import { COOKIE, MAX_AGE, createSession, getSession } from '@/lib/auth/session';
 import { adminAuth, adminConfigured } from '@/lib/firebase/admin';
 import { rateLimited } from '@/lib/security/rateLimit';
 
-const body = z.object({ idToken: z.string().min(20).max(8192) });
+const body = z.object({
+  idToken: z.string().min(20).max(8192), area: z.enum(['admin', 'account']), name: z.string().max(80).optional(),
+});
 const fail = (status: number) => NextResponse.json({ ok: false }, { status });
 function sameOrigin(req: NextRequest) {
   const origin = req.headers.get('origin');
@@ -17,7 +19,7 @@ export async function POST(req: NextRequest) {
   if (!adminConfigured) return fail(503);
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail(400);
-  const cookie = await createSession(parsed.data.idToken).catch((error) => {
+  const cookie = await createSession(parsed.data.idToken, { admin: parsed.data.area === 'admin', name: parsed.data.name }).catch((error) => {
     console.error('session failed', error.code ?? error.message);
     return null;
   });

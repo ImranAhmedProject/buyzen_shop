@@ -10,7 +10,7 @@ export default function AdminLoginPage() {
       <section className="w-full max-w-sm rounded-2xl border border-line bg-white p-6 text-center">
         <Logo height={140} eager />
         <h1 className="mt-4 text-xl font-bold">অ্যাডমিন লগইন</h1>
-        <LoginForm />
+        <LoginForm admin />
       </section>
     </main>
   );
