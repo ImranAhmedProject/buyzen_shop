@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #078fe8;
+  --color-brand-2: #0878d7;
+  --color-accent: #11bdeb;
+  --color-ink: #080808;
+  --color-surface: #f8fafc;
+  --color-muted: #52606d;
+  --color-line: #e2e8f0;
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}

@@ -1,0 +1,23 @@
+# BuyZen progress (30 Dec 2026)
+`[x]` done and checked locally · `[ ]` not done
+
+- [x] 01 Audit: audit, architecture, feature matrix, migration map
+- [x] 02 Foundation: Next.js, strict TypeScript, Tailwind tokens, logo, icons, ESLint, env example
+- [ ] 02 leftover: Prettier
+- [x] 03 Auth: SDKs, session cookie, 7-role permissions (matched to rules), logout revocation, rate limit
+- [ ] 03 gate: a real login on staging or the Emulator
+- [x] 04 Compatibility: rules unchanged, 567 old tests pass, CSP, audit writer + log page, legacy readers, read-only data report
+- [ ] 04 leftover: Emulator rules tests, data report on real data (indexes and write migrations: none needed yet)
+- [x] 05a Storefront: home rails, shop, category, brand, search, sort, product page, SEO basics, sitemap, robots (not yet seen with real data)
+- [x] 05b Guest cart with server-checked price and stock
+- [ ] 05c Checkout (server totals, idempotency), success page, price/brand/stock filters, search suggestions, variant picker, related products, CMS home sections
+- [ ] 05 Account: register, reset, profile, addresses, orders, tracking, returns, support, notifications, wishlist, reviews
+- [ ] 06 Admin: dashboard, products/variants/bulk/CSV, categories/brands, inventory/suppliers/purchases, orders/invoice, payments/refunds, customers, coupons, shipping, reviews, support, reports, staff, settings
+- [ ] 06 fix: stop Reporting role reading customer PII (needs server reports)
+- [ ] 07 Images: ImageKit/Cloudinary adapter, signed upload, URL field, legacy image migration
+- [ ] 08 CMS: homepage builder, menus, pages, 5-column footer, newsletter, all old brand text
+- [ ] 09 Python FastAPI: bulk import, migration, analytics, forecasting, scheduled reports, recommendations. Java only for a real integration
+- [ ] 10 bn/en dictionaries, SEO, sitemap, structured data, PWA service worker, performance, accessibility
+- [ ] 11 Integration, security and Playwright tests for all 7 roles, mobile and desktop
+- [ ] 12 Security, database, deployment, rollback, test report and production checklist docs
+- [ ] Spec extras: smart features (search suggestions, related products, stock alerts, completeness score, AI assists), email/SMS adapters
