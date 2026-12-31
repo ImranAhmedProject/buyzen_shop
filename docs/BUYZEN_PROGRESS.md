@@ -15,6 +15,10 @@
 - [ ] 05 Storefront leftover: price/brand/stock filters, suggestions, related products, CMS home sections
 - [ ] 05 Account leftover: profile edit, addresses, cancel/return, payment resubmit, tracking, support, notifications, wishlist, reviews
 - [x] 06a Orders: list, filters, detail, status changes with stock effects, payment verify/reject, COD paid (fake-database tests only)
+- [x] 06b Products: list, search, create and edit simple products (fake-database tests only)
+- [ ] 06 Products left: variants, bulk edit, CSV, duplicate, delete, image upload
+- [x] 06c Inventory (stock changes, low stock, movements), categories and brands (add/edit/hide)
+- [x] 06d Coupons, delivery zones, payment settings
 - [ ] 06 Admin left: order refunds, notes, tracking, invoice; dashboard, products/variants/bulk/CSV, categories/brands, inventory/suppliers/purchases, orders/invoice, payments/refunds, customers, coupons, shipping, reviews, support, reports, staff, settings
 - [ ] 06 fix: stop Reporting role reading customer PII (needs server reports)
 - [ ] 07 Images: ImageKit/Cloudinary adapter, signed upload, URL field, legacy image migration

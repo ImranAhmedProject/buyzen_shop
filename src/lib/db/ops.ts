@@ -1,4 +1,4 @@
-import { FieldValue, type Firestore, type Transaction } from 'firebase-admin/firestore';
+import { FieldValue, type Firestore, type Transaction, type WriteBatch } from 'firebase-admin/firestore';
 
 export type Op = { op: 'set' | 'update' | 'delete'; path: string; data?: object; merge?: boolean };
 
@@ -13,7 +13,8 @@ export function resolve(value: unknown): unknown {
   return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolve(v)]));
 }
 
-export function applyOps(db: Firestore, tx: Transaction, ops: Op[]) {
+export function applyOps(db: Firestore, writer: Transaction | WriteBatch, ops: Op[]) {
+  const tx = writer as Transaction; // both share set / update / delete
   for (const { op, path, data, merge } of ops) {
     const ref = db.doc(path);
     if (op === 'delete') tx.delete(ref);

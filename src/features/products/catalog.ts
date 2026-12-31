@@ -32,7 +32,7 @@ const loadCatalog = unstable_cache(async () => {
     categories: terms(tax.categories),
     brands: terms(tax.brands),
   };
-}, ['catalog'], { revalidate: 300 });
+}, ['catalog'], { revalidate: 300, tags: ['catalog'] });
 
 export const getCatalog = async () =>
   adminConfigured ? loadCatalog() : { cards: [] as Card[], categories: [] as Term[], brands: [] as Term[] };
@@ -56,6 +56,6 @@ const loadProduct = unstable_cache(async (slug: string) => {
     variants: p.units.flatMap((u) => u.variantId && u.inv
       ? [{ id: u.variantId, label: u.label, price: effectivePrice(u.inv) as number, available: maxOrderQty(u.inv) > 0 }] : []), seoTitle: p.seoTitle, seoDescription: p.seoDescription,
   };
-}, ['product'], { revalidate: 300 });
+}, ['product'], { revalidate: 300, tags: ['catalog'] });
 
 export const getProduct = async (slug: string) => (adminConfigured ? loadProduct(slug) : null);
