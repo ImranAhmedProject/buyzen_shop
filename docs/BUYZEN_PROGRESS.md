@@ -13,16 +13,21 @@
 - [x] 05c Customer register, login, Google, password reset, order list and detail
 - [x] 05d Checkout: server totals, zones, coupon, COD/bKash/Nagad, stock reservation, safe resubmit (tested with a fake database only)
 - [ ] 05 Storefront leftover: price/brand/stock filters, suggestions, related products, CMS home sections
-- [ ] 05 Account leftover: profile edit, addresses, cancel/return, payment resubmit, tracking, support, notifications, wishlist, reviews
+- [x] 05e Order cancel, review writing, support tickets, profile edit
+- [ ] 05 Account leftover: saved addresses, returns, payment resubmit, tracking timeline, notifications, wishlist, review edit
 - [x] 06a Orders: list, filters, detail, status changes with stock effects, payment verify/reject, COD paid (fake-database tests only)
 - [x] 06b Products: list, search, create and edit simple products (fake-database tests only)
 - [ ] 06 Products left: variants, bulk edit, CSV, duplicate, delete, image upload
 - [x] 06c Inventory (stock changes, low stock, movements), categories and brands (add/edit/hide)
 - [x] 06d Coupons, delivery zones, payment settings
+- [x] 06e Dashboard (today/7/30 day figures, pending work, best sellers, low stock) and staff management
+- [x] 06f Customers (history, order block), review moderation, support replies; approved reviews on product page
 - [ ] 06 Admin left: order refunds, notes, tracking, invoice; dashboard, products/variants/bulk/CSV, categories/brands, inventory/suppliers/purchases, orders/invoice, payments/refunds, customers, coupons, shipping, reviews, support, reports, staff, settings
 - [ ] 06 fix: stop Reporting role reading customer PII (needs server reports)
-- [ ] 07 Images: ImageKit/Cloudinary adapter, signed upload, URL field, legacy image migration
-- [ ] 08 CMS: homepage builder, menus, pages, 5-column footer, newsletter, all old brand text
+- [x] 07a Product images: Cloudinary signed upload, resize/WebP, progress, URL, alt, order, remove; migration script (not run against real services)
+- [ ] 07b Category, brand and banner uploads; migrate their images; ImageKit/R2 adapters if wanted
+- [x] 08a Footer from database, newsletter, announcement bar, CMS pages and their editor, existing homepage sections shown
+- [ ] 08b Homepage builder, store info/social editor, menus, contact page for guests, old brand text in data
 - [ ] 09 Python FastAPI: bulk import, migration, analytics, forecasting, scheduled reports, recommendations. Java only for a real integration
 - [ ] 10 bn/en dictionaries, SEO, sitemap, structured data, PWA service worker, performance, accessibility
 - [ ] 11 Integration, security and Playwright tests for all 7 roles, mobile and desktop

@@ -1,4 +1,7 @@
 import { notFound } from 'next/navigation';
+import { ActionForm } from '@/components/admin/ActionForm';
+import { cancelOrderAction } from '@/features/customers/actions';
+import { customerCanCancel } from '@/lib/db/legacy';
 import { dateLabel, getOrder, statusLabel } from '@/features/customers/account';
 import { requireUser } from '@/lib/auth/authorize';
 import { taka } from '@/lib/money';
@@ -26,6 +29,12 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
       <p className="mt-3 text-right">সাবটোটাল {taka(totals.subtotal)} · ছাড় {taka(totals.discount)} · ডেলিভারি {taka(totals.shipping)}</p>
       <p className="text-right text-xl font-bold">মোট {taka(totals.total)}</p>
       <p className="mt-4 text-muted">{[address.name, address.phone, address.line1, address.area, address.upazila, address.district].filter(Boolean).join(', ')}</p>
+      {customerCanCancel(order as unknown as Parameters<typeof customerCanCancel>[0]) && (
+        <ActionForm action={cancelOrderAction} label="অর্ডার বাতিল করুন">
+          <input type="hidden" name="id" value={order.id} />
+          <label className="flex min-h-11 items-center gap-2"><input type="checkbox" required />হ্যাঁ, এই অর্ডার বাতিল করতে চাই</label>
+        </ActionForm>
+      )}
     </>
   );
 }

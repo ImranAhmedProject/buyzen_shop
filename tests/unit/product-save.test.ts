@@ -3,13 +3,13 @@ import { saveSimpleProduct } from '../../src/features/products/save';
 import { fakeDb } from '../helpers/fakeDb';
 
 const admin = { uid: 's', role: 'super_admin', email: 'a@b.com' };
-const input = { name: 'Red Shirt', slug: 'red-shirt', status: 'published', categoryId: '', brandId: '', sku: 'RS-1', price: '500', salePrice: '', stock: '10', imageUrls: 'https://example.com/a.jpg\njavascript:alert(1)' };
+const input = { name: 'Red Shirt', slug: 'red-shirt', status: 'published', categoryId: '', brandId: '', sku: 'RS-1', price: '500', salePrice: '', stock: '10', images: JSON.stringify([{ url: 'https://example.com/a.jpg', alt: 'front' }, { url: 'javascript:alert(1)' }]) };
 
 describe('product save', () => {
   it('creates product, stock, indexes and audit log; drops unsafe image links', async () => {
     const { db, store } = fakeDb({});
     expect(await saveSimpleProduct(db, admin, 'p1', 'create', input)).toBeNull();
-    expect(store.get('products/p1')).toMatchObject({ name: 'Red Shirt', price: 500, images: [{ url: 'https://example.com/a.jpg' }] });
+    expect(store.get('products/p1')).toMatchObject({ name: 'Red Shirt', price: 500, images: [{ url: 'https://example.com/a.jpg', alt: 'front' }] });
     expect(store.get('inventory/p1')).toMatchObject({ stock: 10, reserved: 0, price: 500 });
     expect(store.get('slugIndex/red-shirt')).toEqual({ productId: 'p1' });
     expect([...store.keys()].some((k) => k.startsWith('auditLogs/'))).toBe(true);

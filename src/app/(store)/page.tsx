@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { HomeSections } from '@/components/storefront/HomeSections';
 import { brand } from '@/config/brand';
+import { getSite } from '@/features/content/site';
 import { getCatalog } from '@/features/products/catalog';
 import { ProductGrid } from '@/features/products/Listing';
 import { SORTS, type Card } from '@/features/products/model';
@@ -7,7 +9,9 @@ import { SORTS, type Card } from '@/features/products/model';
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const { cards, categories } = await getCatalog();
+  const [catalog, site] = await Promise.all([getCatalog(), getSite()]);
+  if (site.home) return <HomeSections sections={site.home} catalog={catalog} />;
+  const { cards, categories } = catalog;
   const rails: [string, Card[]][] = [
     ['ফিচার্ড', cards.filter((p) => p.featured)],
     ['নতুন এসেছে', [...cards].sort(SORTS.new[1])],

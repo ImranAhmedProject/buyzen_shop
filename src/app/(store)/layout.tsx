@@ -1,13 +1,20 @@
 import Link from 'next/link';
 import { CartLink } from '@/features/cart/CartLink';
 import { Logo } from '@/components/shared/Logo';
-import { brand } from '@/config/brand';
+import { Footer } from '@/components/storefront/Footer';
+import { getSite } from '@/features/content/site';
 
 export const revalidate = 86400; // keeps the footer year current
 
-export default function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { announcement } = (await getSite()).settings;
   return (
     <div className="flex min-h-dvh flex-col">
+      {announcement?.enabled && announcement.text && (
+        <p className="bg-brand-2 px-4 py-2 text-center text-sm text-white">
+          <Link href={announcement.link?.replace(/^#\//, '/') || '/shop'}>{announcement.text}</Link>
+        </p>
+      )}
       <header className="border-b border-line bg-white">
         <div className="mx-auto max-w-6xl px-4 py-2">
           <div className="flex flex-wrap items-center gap-x-3">
@@ -22,12 +29,7 @@ export default function StoreLayout({ children }: Readonly<{ children: React.Rea
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
-      <footer className="bg-ink text-white">
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <Logo height={110} plate />
-          <p className="mt-4 text-sm">© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

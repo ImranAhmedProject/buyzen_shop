@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ActionForm } from '@/components/admin/ActionForm';
+import { ImageManager } from '@/features/media/ImageManager';
+import { cloudinaryConfig } from '@/features/media/cloudinary';
 import { saveProductAction } from '@/features/products/actions';
 import { requireStaff } from '@/lib/auth/authorize';
 import { adminDb } from '@/lib/firebase/admin';
@@ -56,7 +58,7 @@ export default async function ProductEditPage({ params, searchParams }: Props) {
           ? can(staff, 'inventory.adjust') && field('stock', 'শুরুর স্টক', 0, { type: 'number', min: 0 })
           : <p className="text-sm text-muted">স্টক: {inv.data()?.stock ?? 0} (স্টক বদল আপাতত পুরোনো অ্যাডমিনের ইনভেন্টরিতে করুন)</p>}
         {field('maxPerOrder', 'প্রতি অর্ডারে সর্বোচ্চ', inv.data()?.maxPerOrder ?? 10, { type: 'number', min: 1 })}
-        {area('imageUrls', 'ছবির URL (https, প্রতি লাইনে একটি; প্রথমটি প্রধান)', (p?.images ?? []).map((i: { url: string }) => i.url).join('\n'))}
+        <ImageManager key={id} initial={p?.images ?? []} canUpload={!!cloudinaryConfig()} />
         {field('shortDescription', 'সংক্ষিপ্ত বিবরণ', p?.shortDescription)}
         {area('description', 'বিস্তারিত বিবরণ (Markdown)', p?.description, 6)}
         {area('highlights', 'হাইলাইট (প্রতি লাইনে একটি)', (p?.highlights ?? []).join('\n'))}

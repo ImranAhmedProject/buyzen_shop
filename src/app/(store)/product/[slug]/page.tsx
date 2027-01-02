@@ -49,9 +49,16 @@ export default async function ProductPage({ params }: Props) {
             {p.specs.map((s) => <div key={s.label} className="contents"><dt className="text-muted">{s.label}</dt><dd>{s.value}</dd></div>)}
           </dl>
         )}
+        <a href={`/account/review/${p.id}`} className="inline-block py-3 text-brand-2 underline">রিভিউ লিখুন</a>
         {/* renderMarkdown escapes all HTML and drops unsafe link schemes */}
         <div className="mt-4 space-y-3" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.description) }} />
       </div>
+      {p.reviews.length > 0 && (
+        <section className="md:col-span-2">
+          <h2 className="text-xl font-bold">রিভিউ</h2>
+          {p.reviews.map((r) => <div key={r.id} className="border-b border-line py-3"><p className="font-bold">{r.name} · {r.rating}★ {r.title}</p><p>{r.text}</p></div>)}
+        </section>
+      )}
     </article>
   );
 }

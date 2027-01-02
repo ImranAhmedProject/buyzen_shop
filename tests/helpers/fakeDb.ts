@@ -11,6 +11,6 @@ export function fakeDb(seed: Record<string, Doc>) {
     update: (ref: { path: string }, data: Doc) => store.set(ref.path, { ...store.get(ref.path), ...data }),
     delete: (ref: { path: string }) => store.delete(ref.path),
   };
-  const db = { doc: (path: string) => ({ path }), collection: (name: string) => ({ name }), runTransaction: (run: (t: typeof tx) => unknown) => run(tx) };
+  const db = { doc: (path: string) => ({ path }), collection: (name: string) => { const q = { name, where: () => q, limit: () => q }; return q; }, runTransaction: (run: (t: typeof tx) => unknown) => run(tx) };
   return { db: db as unknown as Firestore, store };
 }

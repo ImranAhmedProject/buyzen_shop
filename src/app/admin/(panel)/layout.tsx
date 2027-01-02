@@ -23,6 +23,11 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
           {can(staff, 'coupons.write') && <Link href="/admin/coupons" className="py-3">কুপন</Link>}
           {can(staff, 'shipping.write') && <Link href="/admin/shipping" className="py-3">ডেলিভারি</Link>}
           {can(staff, 'settings.write') && <Link href="/admin/payments" className="py-3">পেমেন্ট</Link>}
+          {can(staff, 'staff.manage') && <Link href="/admin/staff" className="py-3">স্টাফ</Link>}
+          {can(staff, 'customers.read') && <Link href="/admin/customers" className="py-3">কাস্টমার</Link>}
+          {can(staff, 'reviews.moderate') && <Link href="/admin/reviews" className="py-3">রিভিউ</Link>}
+          {can(staff, 'support.read') && <Link href="/admin/support" className="py-3">সাপোর্ট</Link>}
+          {can(staff, 'content.write') && <Link href="/admin/pages" className="py-3">পেজ</Link>}
           {can(staff, 'audit.read') && <Link href="/admin/audit-logs" className="py-3">অডিট লগ</Link>}
         </nav>
         <LogoutButton />

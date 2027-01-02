@@ -44,12 +44,14 @@ const loadProduct = unstable_cache(async (slug: string) => {
   doc ??= await products.doc(slug).get();
   const data = doc.data();
   if (data?.status !== 'published') return null;
-  const [inventory, tax] = await Promise.all([
+  const [reviews, inventory, tax] = await Promise.all([
+    adminDb().collection('reviews').where('productId', '==', doc.id).where('status', '==', 'approved').limit(20).get(),
     adminDb().collection('inventory').where('productId', '==', doc.id).get(), taxonomy(),
   ]);
   const p = toProduct(doc.id, data, byId(inventory), tax);
   return {
     ...toCard(p),
+    reviews: reviews.docs.map((r) => ({ id: r.id, name: String(r.get('userName') ?? ''), rating: Number(r.get('rating')), title: String(r.get('title') ?? ''), text: String(r.get('text') ?? '') })),
     images: p.images.map((i) => ({ url: i.url, alt: i.alt ?? '' })),
     shortDescription: p.shortDescription, description: p.description, highlights: p.highlights, specs: p.specs,
     buyable: p.units.some((u) => !u.variantId && maxOrderQty(u.inv) > 0),
